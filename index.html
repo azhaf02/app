@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusFlow — Smart Todo Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">FocusFlow</p>
+          <h1>Plan today. Finish strong.</h1>
+          <p class="subhead">
+            Capture tasks with priorities, schedule them with date & time, and get timely
+            notifications so nothing slips.
+          </p>
+        </div>
+        <div class="clock">
+          <p id="todayDate"></p>
+          <p id="todayTime"></p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Create a task</h2>
+        <form id="taskForm">
+          <div class="field">
+            <label for="taskTitle">Task</label>
+            <input id="taskTitle" type="text" placeholder="e.g., Design homepage hero" required />
+          </div>
+
+          <div class="split">
+            <div class="field">
+              <label for="taskDate">Date</label>
+              <input id="taskDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="taskTime">Time</label>
+              <input id="taskTime" type="time" required />
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="field">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div class="field toggle">
+              <label for="taskNotify">Notification</label>
+              <input id="taskNotify" type="checkbox" checked />
+              <span class="toggle-hint">Notify me when it is due today</span>
+            </div>
+          </div>
+
+          <button type="submit" class="primary">Add task</button>
+          <button type="button" class="ghost" id="requestPermission">Enable notifications</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Today&apos;s focus</h2>
+            <p id="todaySummary">No tasks yet. Add one above.</p>
+          </div>
+          <div class="filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="High">High</button>
+            <button class="chip" data-filter="Medium">Medium</button>
+            <button class="chip" data-filter="Low">Low</button>
+          </div>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

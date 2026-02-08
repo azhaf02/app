@@ -1,0 +1,10 @@
+{
+  "name": "focusflow-todo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FocusFlow todo list website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

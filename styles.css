@@ -1,0 +1,289 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1b1f2a;
+  --muted: #5a6270;
+  --primary: #5b6cff;
+  --primary-dark: #3843d0;
+  --success: #1a9c6f;
+  --high: #ff6464;
+  --medium: #ffb347;
+  --low: #42b9f8;
+  --shadow: 0 12px 30px rgba(32, 48, 82, 0.12);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 48px 20px 80px;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 32px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 40px;
+  margin: 12px 0 16px;
+}
+
+.subhead {
+  max-width: 520px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.clock {
+  background: linear-gradient(135deg, #fff, #eef1ff);
+  padding: 24px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 240px;
+}
+
+.clock p:first-child {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.clock p:last-child {
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+#todaySummary {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+form {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input,
+select {
+  border-radius: 12px;
+  border: 1px solid #e2e6f0;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #cfd6ff;
+  border-color: var(--primary);
+}
+
+.split {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.toggle {
+  align-content: start;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+}
+
+.toggle-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.primary,
+.ghost {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(91, 108, 255, 0.25);
+}
+
+.primary:hover {
+  background: var(--primary-dark);
+}
+
+.ghost {
+  background: #edf0ff;
+  color: var(--primary-dark);
+}
+
+.ghost:hover {
+  background: #e1e5ff;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: #eef1ff;
+  color: var(--primary-dark);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.task-list {
+  display: grid;
+  gap: 14px;
+}
+
+.task-card {
+  border: 1px solid #eef1f7;
+  border-radius: 16px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  position: relative;
+  background: #fff;
+}
+
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.task-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.priority {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.priority.High {
+  background: var(--high);
+}
+
+.priority.Medium {
+  background: var(--medium);
+}
+
+.priority.Low {
+  background: var(--low);
+}
+
+.task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.task-actions button {
+  border: none;
+  background: none;
+  color: var(--primary-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-card.complete {
+  border-color: #dff4ea;
+  background: #f6fffb;
+}
+
+.task-card.complete .task-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
